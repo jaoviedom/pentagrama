@@ -181,13 +181,13 @@ class GameService
      */
     public function generateLevelNotes(string $world, int $level): array
     {
-        // Banco de notas Clave de Sol (2 octavas: C4 a C6)
-        $notesSol = ['C4', 'D4', 'E4', 'F4', 'G4', 'A4', 'B4', 'C5', 'D5', 'E5', 'F5', 'G5', 'A5', 'B5', 'C6'];
-        // Registro Sobreagudo (5ª línea a 9ª línea - Ledger lines above)
-        $notesSolHigh = ['F5', 'G5', 'A5', 'B5', 'C6', 'D6', 'E6', 'F6', 'G6'];
+        // Banco de notas Clave de Sol (Registro central y agudo básico)
+        $notesSol = ['C4', 'D4', 'E4', 'F4', 'G4', 'A4', 'B4', 'C5', 'D5', 'E5', 'F5', 'G5'];
+        // Registro Sobreagudo (5ª línea a 8ª línea - Ledger lines above)
+        $notesSolHigh = ['F5', 'G5', 'A5', 'B5', 'C6', 'D6', 'E6'];
 
-        // Banco de notas Clave de Fa (2 octavas: C2 a C4)
-        $notesFaAll = ['C2', 'D2', 'E2', 'F2', 'G2', 'A2', 'B2', 'C3', 'D3', 'E3', 'F3', 'G3', 'A3', 'B3', 'C4'];
+        // Banco de notas Clave de Fa (Registro grave y medio básico)
+        $notesFaAll = ['G2', 'A2', 'B2', 'C3', 'D3', 'E3', 'F3', 'G3', 'A3', 'B3', 'C4'];
         // Registro Sobreagudo Fa (5ª línea a 9ª línea - Ledger lines above)
         $notesFaHigh = ['A3', 'B3', 'C4', 'D4', 'E4', 'F4', 'G4', 'A4', 'B4'];
 
@@ -253,7 +253,7 @@ class GameService
                 'pitch' => $note,
                 'highlighted' => false,
                 'status' => 'pending',
-                'hidden' => ($level > 30 && $level <= 60)
+                'hidden' => ($level > 30 && $level <= 40) // Niveles 31-40: el reto es ubicar la nota sin verla
             ];
 
             // Actualizar historial de notas

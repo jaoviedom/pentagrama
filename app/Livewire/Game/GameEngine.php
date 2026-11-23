@@ -99,8 +99,8 @@ class GameEngine extends Component
     #[On('notePlaced')]
     public function placeNote($pitch)
     {
-        // Solo respondemos a este evento en niveles interactivos avanzados
-        if ($this->level > 30) {
+        // Solo respondemos a este evento en los niveles de ubicación en pentagrama (31-40)
+        if ($this->level > 30 && $this->level <= 40) {
             $this->submitNote($pitch);
         }
     }
@@ -134,7 +134,8 @@ class GameEngine extends Component
         if ($isCorrect) {
             $this->handleSuccess($expectedPitch);
         } else {
-            $this->handleFailure($submittedNoteName, $expectedNoteName);
+            $isNaturalNote = strlen($pitch) === 2;
+            $this->handleFailure($isNaturalNote ? $submittedNoteName : null, $expectedNoteName);
         }
     }
 
@@ -164,7 +165,7 @@ class GameEngine extends Component
     protected function handleFailure($submittedName, $expectedName)
     {
         // Pista pedagógica: Si acertó la nota pero falló la octava (niveles > 30)
-        if ($this->level > 30 && $submittedName === $expectedName) {
+        if ($this->level > 30 && $submittedName !== null && $submittedName === $expectedName) {
             $this->hint = "¡Bien! Es un " . $this->names[$submittedName] . ", pero búscalo en otra posición. 🔍";
             $this->dispatch('playHintSound');
         } else {
