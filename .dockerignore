@@ -1,0 +1,16 @@
+.git
+.github
+.agent
+.DS_Store
+.env
+.env.*
+!.env.example
+node_modules
+public/hot
+public/build
+storage/*.key
+storage/logs/*.log
+vendor
+database/*.sqlite
+database/*.sqlite-journal
+tests

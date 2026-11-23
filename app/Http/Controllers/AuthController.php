@@ -39,6 +39,39 @@ class AuthController extends Controller
     }
 
     /**
+     * Mostrar el formulario de registro de tutores
+     */
+    public function showRegister()
+    {
+        return view('auth.register');
+    }
+
+    /**
+     * Registrar un nuevo tutor
+     */
+    public function register(Request $request)
+    {
+        $validated = $request->validate([
+            'nombre_completo' => ['required', 'string', 'max:255'],
+            'username' => ['required', 'string', 'min:3', 'max:50', 'alpha_dash', 'unique:users,username'],
+            'password' => ['required', 'string', 'min:8', 'confirmed'],
+        ]);
+
+        $user = User::create([
+            'nombre_completo' => $validated['nombre_completo'],
+            'username' => $validated['username'],
+            'password' => $validated['password'],
+            'rol' => 'profesor',
+            'activo' => true,
+        ]);
+
+        Auth::login($user);
+        $request->session()->regenerate();
+
+        return redirect()->route('dashboard');
+    }
+
+    /**
      * Cerrar sesión
      */
     public function logout(Request $request)
