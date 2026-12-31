@@ -89,3 +89,26 @@ test('levels 31 to 40 keep hidden notes and interactive staff', function () {
         ->assertSee('Debes ubicar la nota:')
         ->assertDontSee('Toca la nota en el piano (5 octavas)');
 });
+
+test('bass clef levels with ledger lines allow at most 2 above and 3 below', function () {
+    $service = new GameService();
+    $renderer = new \App\Livewire\Game\StaffRenderer();
+    $renderer->clef = 'fa';
+
+    for ($level = 1; $level <= 60; $level++) {
+        // Sample multiple times to cover the random pool
+        for ($sample = 0; $sample < 20; $sample++) {
+            $notes = $service->generateLevelNotes('fa', $level);
+            foreach ($notes as $note) {
+                $pos = $renderer->getNotePosition($note['pitch']);
+                // pos >= -7 (G1 = 3 ledger lines below), pos <= 13 (F4 = 2 ledger lines above)
+                expect($pos)->toBeGreaterThanOrEqual(-7)
+                    ->and($pos)->toBeLessThanOrEqual(13);
+            }
+        }
+    }
+
+    expect($renderer->getNotePosition('G1'))->toBe(-7)
+        ->and($renderer->getNotePosition('A1'))->toBe(-6)
+        ->and($renderer->getNotePosition('F4'))->toBe(13);
+});

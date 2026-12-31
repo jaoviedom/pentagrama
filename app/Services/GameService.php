@@ -188,8 +188,8 @@ class GameService
 
         // Banco de notas Clave de Fa (Registro grave y medio básico)
         $notesFaAll = ['G2', 'A2', 'B2', 'C3', 'D3', 'E3', 'F3', 'G3', 'A3', 'B3', 'C4'];
-        // Registro Sobreagudo Fa (5ª línea a 9ª línea - Ledger lines above)
-        $notesFaHigh = ['A3', 'B3', 'C4', 'D4', 'E4', 'F4', 'G4', 'A4', 'B4'];
+        // Registro con líneas adicionales Fa (máximo 2 por arriba: C4-F4, máximo 3 por abajo: G1-E2)
+        $notesFaLedger = ['G1', 'A1', 'B1', 'C2', 'D2', 'E2', 'F2', 'A3', 'B3', 'C4', 'D4', 'E4', 'F4'];
 
         if ($world === 'sol') {
             if ($level > 70) {
@@ -210,16 +210,10 @@ class GameService
             }
         } else {
             // Lógica pedagógica para Clave de Fa
-            if ($level > 70) {
-                // Niveles 71-80: Desafío Final - Rango completo para Piano
-                $availableNotes = $notesFaAll;
-            } elseif ($level > 60) {
-                // Niveles 61-70: Iniciación al Piano - Enfoque en líneas adicionales inferiores (A1-G2)
-                $availableNotes = ['A1', 'B1', 'C2', 'D2', 'E2', 'F2', 'G2'];
-            } elseif ($level > 50) {
-                // Niveles 51-60: Enfoque en líneas adicionales superiores
-                $availableNotes = $notesFaHigh;
-            } elseif ($level < 10) {
+            if ($level > 50) {
+                // Niveles 51-60: Enfoque en líneas adicionales (máx. 2 arriba, máx. 3 abajo)
+                $availableNotes = $notesFaLedger;
+            } elseif ($level <= 10) {
                 // Fase 1: Registro Superior (Notas más fáciles de relacionar con Sol)
                 $availableNotes = ['D3', 'E3', 'F3', 'G3', 'A3', 'B3', 'C4'];
             } elseif ($level <= 20) {
