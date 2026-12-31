@@ -9,7 +9,7 @@ test('la página de registro es accesible', function () {
     $response = $this->get('/register');
 
     $response->assertStatus(200);
-    $response->assertSee('Crea tu cuenta');
+    $response->assertSee('Crear cuenta de tutor');
 });
 
 test('un guardián puede registrarse correctamente', function () {
